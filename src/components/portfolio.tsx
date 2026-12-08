@@ -16,7 +16,7 @@ import {
 	useState,
 	useSyncExternalStore,
 } from "react";
-import { profile, projects } from "#/lib/profile";
+import { achievements, profile, projects } from "#/lib/profile";
 import { usePortfolioScroll } from "#/lib/use-portfolio-scroll";
 import Sculpture from "./sculpture";
 import Signature from "./signature";
@@ -340,6 +340,55 @@ export default function Portfolio({
 							</section>
 
 							<section
+								className={`${pageWidth} ${sectionSpace} border-t border-line`}
+								id="achievements"
+								tabIndex={-1}
+								aria-labelledby="achievements-heading"
+							>
+								<div className="mb-[55px] max-md:mb-[34px]" data-reveal>
+									<h2
+										id="achievements-heading"
+										className="text-[clamp(35px,4vw,56px)] leading-[1.15] font-medium tracking-[-0.055em] max-md:text-[clamp(31px,6.6vw,45px)]"
+									>
+										Achievements
+										<span className="text-accent">.</span>
+									</h2>
+									<p className="mt-5 text-[15px] leading-[1.65] text-muted max-md:mt-4 max-md:text-[13px]">
+										A few moments of recognition along the way.
+									</p>
+								</div>
+								<ul className="m-0 grid list-none grid-cols-2 gap-[52px] p-0 max-[68.8125rem]:gap-[34px] max-md:grid-cols-1 max-md:gap-[42px]">
+									{achievements.map((achievement) => (
+										<li key={achievement.title} data-reveal>
+											<article>
+												<div className="overflow-hidden rounded-panel bg-(--image-surface)">
+													<img
+														src={achievement.image}
+														alt={achievement.imageAlt}
+														width={900}
+														height={1200}
+														loading="lazy"
+														className="aspect-[5/4] w-full object-cover object-[center_32%] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] hover:scale-[1.03]"
+													/>
+												</div>
+												<div className="mt-[25px] mb-[9px] flex items-center gap-3 text-[11px] text-muted max-md:mt-5">
+													<span>{achievement.issuer}</span>
+													<span aria-hidden="true">·</span>
+													<span>{achievement.year}</span>
+												</div>
+												<h3 className="text-[25px] font-[550] tracking-[-0.04em] max-md:text-[24px]">
+													{achievement.title}
+												</h3>
+												<p className="mt-[15px] max-w-[420px] text-[14px] leading-[1.7] text-muted max-md:mt-3">
+													{achievement.description}
+												</p>
+											</article>
+										</li>
+									))}
+								</ul>
+							</section>
+
+							<section
 								className={`${pageWidth} grid grid-cols-[0.75fr_1.25fr] gap-20 pt-[90px] pb-[110px] max-[68.8125rem]:grid-cols-[0.7fr_1.3fr] max-[68.8125rem]:gap-[42px] max-[68.8125rem]:py-[85px] max-md:grid-cols-1 max-md:gap-8 max-md:py-[66px]`}
 								id="about"
 								tabIndex={-1}
@@ -399,6 +448,7 @@ export default function Portfolio({
 												"Vue",
 												"Ruby",
 												"Three.js",
+												"Python"
 											].map((tool) => (
 												<li
 													key={tool}

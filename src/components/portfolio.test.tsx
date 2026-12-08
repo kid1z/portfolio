@@ -8,7 +8,7 @@ import {
 import gsap from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { profile, projects } from "#/lib/profile";
+import { achievements, profile, projects } from "#/lib/profile";
 import Portfolio from "./portfolio";
 
 const { navigate, router } = vi.hoisted(() => ({
@@ -94,7 +94,13 @@ describe("portfolio", () => {
 			const heading = screen.getByRole("heading", { name: project.name });
 			expect(heading.querySelector("a")?.href).toBe(project.url);
 		}
-		for (const id of ["work", "about", "contact"]) {
+		for (const achievement of achievements) {
+			expect(
+				screen.getByRole("heading", { name: achievement.title }),
+			).toBeTruthy();
+			expect(screen.getByAltText(achievement.imageAlt)).toBeTruthy();
+		}
+		for (const id of ["work", "achievements", "about", "contact"]) {
 			expect(document.getElementById(id)).toBeTruthy();
 		}
 	});

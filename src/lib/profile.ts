@@ -5,6 +5,29 @@ export const profile = {
 	codepen: "https://codepen.io/asohhh",
 };
 
+export const achievements = [
+	{
+		title: "Top 3 Hackathon 2025",
+		issuer: "CLT",
+		year: "2025",
+		description:
+			"Third prize at the CLT Company Workshop Hackathon Festival, Season 4.",
+		image: "/images/achievements/hackathon-web.jpg",
+		imageAlt:
+			"Hiep with his hackathon team holding the third prize board at the CLT Hackathon Festival Season 4",
+	},
+	{
+		title: "Performance & Quality Award 2025",
+		issuer: "CLT",
+		year: "2025",
+		description:
+			"Recognised for exceptional contributions to the company's projects and ongoing activities.",
+		image: "/images/achievements/award-web.jpg",
+		imageAlt:
+			"Performance & Quality certificate presented to Tran Quoc Hiep by CLT, dated 23 May 2025",
+	},
+];
+
 export const projects = [
 	{
 		name: "Tiptap Table Free",
